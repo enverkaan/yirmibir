@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr" data-sw="sw.js?v=34">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07100f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yirmi Bir">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="ikonlar/favicon-64.png">
+<link rel="apple-touch-icon" href="ikonlar/apple-touch-icon.png">
+<title>Yirmi Bir · Salon XXI</title>
+<link rel="stylesheet" href="style.css?v=34">
+</head>
+<body>
+<div id="uygulama" data-masa="zumrut">
+  <header class="ust">
+    <button class="logo" id="lobi-ac" type="button" aria-label="Masalar" data-t-aria="masalar">
+      <svg class="amblem" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="pirinc" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f4dfa6"/><stop offset=".5" stop-color="#c9a052"/><stop offset="1" stop-color="#8a6526"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 3 L61 32 L32 61 L3 32 Z" fill="#0d1f1e" stroke="url(#pirinc)" stroke-width="2.5"/>
+        <path d="M32 10 L54 32 L32 54 L10 32 Z" fill="none" stroke="url(#pirinc)" stroke-width=".8" opacity=".7"/>
+        <text x="32" y="38.5" text-anchor="middle" class="amblem-yazi" fill="url(#pirinc)">XXI</text>
+      </svg>
+      <span class="logo-yazi">
+        <span class="logo-ust" id="masa-adi">Zümrüt</span>
+        <span class="logo-alt" id="masa-limit">10 – 500</span>
+      </span>
+      <span class="logo-ok" aria-hidden="true"></span>
+      <span class="logo-hediye" id="logo-hediye" hidden aria-hidden="true"></span>
+    </button>
+    <div class="ust-sag">
+      <button id="kalk" class="kalk-dugme" type="button" data-t="kalk">Masadan kalk</button>
+      <button id="ses" class="ikon-dugme" type="button" aria-label="Ses" data-t-aria="ses"></button>
+    </div>
+  </header>
+
+  <main class="masa-cerceve">
+    <div class="masa">
+      <div class="kece">
+        <div class="isik" aria-hidden="true"></div>
+        <div class="iskarta" aria-hidden="true"><span></span></div>
+        <div class="ayakkabi" id="ayakkabi"><span class="ayakkabi-yigin" id="ayakkabi-yigin" aria-hidden="true"><b class="yigin-kart"></b><i class="km" id="km-kesme"></i><i class="km km-arka" id="km-arka"></i></span><span class="ayakkabi-kart" aria-hidden="true"></span>
+          <span class="deste-sayi" id="deste-sayi" title="Destede kalan kart" data-t-title="desteTitle"></span></div>
+        <div class="kesme-kart" id="kesme-kart" aria-hidden="true"><span data-t="sonEl">SON EL</span></div>
+
+        <div class="bust-bilgi" aria-label="Krupiye batar ödemeleri" data-t-aria="bustAria">
+          <b data-t="bustBaslik">Krupiye batar</b>
+          <span data-t="bust34">3–4 kart</span><i data-t="oran2">1'e 2</i>
+          <span data-t="bust5">5 kart</span><i data-t="oran7">1'e 7</i>
+          <span data-t="bust6">6 kart</span><i data-t="oran51">1'e 51</i>
+          <span data-t="bust7">7+ kart</span><i data-t="oran651">1'e 651</i>
+        </div>
+
+        <section class="krupiye-alan" id="krupiye-alan">
+          <div class="krupiye-kisi" id="krupiye-kisi">
+            <div class="portre krupiye-portre" id="krupiye-portre"></div>
+            <div class="krupiye-ad" id="krupiye-ad"></div>
+          </div>
+          <div id="krupiye-kartlar" class="kartlar"></div>
+          <div class="toplam-rozet" id="krupiye-toplam"></div>
+        </section>
+
+        <!-- masa kuralları (keçe yazısı) -->
+        <svg class="masa-yazisi" viewBox="0 0 400 160" role="img" aria-label="">
+          <defs>
+            <path id="yay1" d="M 30 16 Q 200 108 370 16"/>
+            <path id="yay2" d="M 46 68 Q 200 156 354 68"/>
+            <path id="yay4" d="M 40 100 Q 200 192 360 100"/>
+            <path id="yay3" d="M 18 4 Q 200 126 382 4"/>
+          </defs>
+          <use href="#yay3" class="yay-cizgi"/>
+          <text class="yazi-buyuk"><textPath href="#yay1" startOffset="50%" text-anchor="middle" data-t="kural1">BLACKJACK 3'E 2 ÖDER</textPath></text>
+          <text class="yazi-kucuk"><textPath href="#yay2" startOffset="50%" text-anchor="middle" data-t="kural2">KRUPİYE 16'DA ÇEKER, 17'DE DURUR · SOFT 17'DE ÇEKER</textPath></text>
+          <text class="yazi-kucuk yazi-kucuk2"><textPath href="#yay4" startOffset="50%" text-anchor="middle" data-t="kural3">SİGORTA 2'YE 1 ÖDER · İKİYE KATLAMA İLK İKİ KARTTA · TEK BÖLME</textPath></text>
+        </svg>
+
+        <div id="mesaj" class="mesaj" aria-live="polite"><span></span></div>
+
+        <!-- 5 kutu; koltuk 0 krupiyenin solunda (ekranda sağda); dağıtım 0→4. Kutular arayuz.js'de kurulur. -->
+        <section class="koltuklar" id="koltuklar">
+          <div class="koltuk" data-i="0"></div>
+          <div class="koltuk" data-i="1"></div>
+          <div class="koltuk ben" data-i="2"></div>
+          <div class="koltuk" data-i="3"></div>
+          <div class="koltuk" data-i="4"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="konsol">
+    <div class="bilgi-seridi">
+      <div class="plaka">
+        <span class="plaka-etiket" data-t="bakiye">Bakiye</span>
+        <span class="plaka-deger" id="bakiye">0</span>
+      </div>
+      <div class="plaka">
+        <span class="plaka-etiket" data-t="bahis">Bahis</span>
+        <span class="plaka-deger" id="bahis">0</span>
+      </div>
+    </div>
+
+    <div id="panel-bahis" class="panel">
+      <div class="hedef" role="tablist" aria-label="Fişler nereye" data-t-aria="fislerNereye">
+        <button id="hedef-ana" class="hedef-dugme secili" type="button" role="tab" data-t="anaBahis">Ana bahis</button>
+        <button id="hedef-yan" class="hedef-dugme" type="button" role="tab"><span data-t="bustBaslik">Krupiye batar</span> <span id="yan-tutar"></span></button>
+      </div>
+      <div class="fis-rafi" id="fis-rafi"></div>
+      <div class="satir">
+        <button id="temizle" class="dugme ikincil" type="button" data-t="temizle">Temizle</button>
+        <button id="dagit" class="dugme ana" type="button" data-t="dagit">Dağıt</button>
+        <button id="doldur" class="dugme ana" type="button" hidden></button>
+        <button id="masa-degistir" class="dugme ana" type="button" hidden data-t="masaDegistir">Masa değiştir</button>
+      </div>
+    </div>
+
+    <div id="panel-sigorta" class="panel" hidden>
+      <p class="soru" id="sigorta-soru">Krupiyede As var. Sigorta: <b id="sigorta-ucret"></b> çip, 2'ye 1 öder.</p>
+      <div class="satir">
+        <button id="sigorta-hayir" class="dugme ikincil" type="button"><span data-t="hayir">Hayır</span> <kbd data-tus="hayir">H</kbd></button>
+        <button id="sigorta-evet" class="dugme ana" type="button"><span data-t="sigortaAl">Sigorta al</span> <kbd data-tus="evet">E</kbd></button>
+      </div>
+    </div>
+
+    <div id="panel-oyun" class="panel" hidden>
+      <div class="hamleler">
+        <button id="ikiye" class="dugme hamle" type="button"><i class="ik ik-ikiye"></i><span data-t="ikiyeKatla">İkiye katla</span><kbd data-tus="ikiye">2</kbd></button>
+        <button id="bol" class="dugme hamle" type="button"><i class="ik ik-bol"></i><span data-t="bol">Böl</span><kbd data-tus="bol">B</kbd></button>
+        <button id="dur" class="dugme hamle h-dur" type="button"><i class="ik ik-dur"></i><span data-t="dur">Dur</span><kbd data-tus="dur">D</kbd></button>
+        <button id="kart" class="dugme hamle h-kart" type="button"><i class="ik ik-kart"></i><span data-t="kart">Kart</span><kbd data-tus="kart">K</kbd></button>
+      </div>
+    </div>
+
+    <p class="not" id="alt-not">Sanal çip · gerçek para ve satın alma yok · 6 deste</p>
+  </footer>
+</div>
+
+<!-- masa seçimi -->
+<div id="lobi" class="perde" hidden>
+  <div class="perde-kutu lobi-kutu" role="dialog" aria-modal="true" aria-labelledby="lobi-baslik">
+    <div class="perde-ust">
+      <h2 id="lobi-baslik">Masalar</h2>
+      <button id="lobi-kapat" class="kapat" type="button" aria-label="Kapat" data-t-aria="kapat"></button>
+    </div>
+    <p class="lobi-bakiye"><span data-t="bakiyeniz">Bakiyeniz</span> <b id="lobi-bakiye"></b></p>
+    <div class="lobi-cark" id="lobi-cark">
+      <span class="lc-simge" aria-hidden="true"></span>
+      <span class="lm-yazi"><span class="lm-ad" data-t="hediyeCarki">Hediye çarkı</span><span class="lm-limit" id="lc-alt" data-t="carkAlt">Saatte bir · 500 – 10.000 çip</span></span>
+      <button id="cark-ac" class="lc-dugme" type="button"></button>
+    </div>
+    <div id="lobi-liste" class="lobi-liste"></div>
+    <div class="lobi-alt">
+      <button id="ist-ac" class="lobi-ist" type="button"><span class="li-simge" aria-hidden="true"></span><span data-t="istatistikler">İstatistikler</span></button>
+      <button id="dil-degistir" class="lobi-ist lobi-dil" type="button" data-t="digerDil" data-t-aria="digerDilAria">English</button>
+    </div>
+  </div>
+</div>
+
+<!-- istatistikler -->
+<div id="istatistik" class="perde" hidden>
+  <div class="perde-kutu ist-kutu" role="dialog" aria-modal="true" aria-labelledby="ist-baslik">
+    <div class="perde-ust">
+      <h2 id="ist-baslik" data-t="istatistikler">İstatistikler</h2>
+      <button id="ist-kapat" class="kapat" type="button" aria-label="Kapat" data-t-aria="kapat"></button>
+    </div>
+    <div id="ist-icerik"></div>
+    <button id="ist-sifirla" class="ist-sifirla" type="button">İstatistikleri sıfırla</button>
+  </div>
+</div>
+
+<!-- hediye çarkı -->
+<div id="cark" class="perde" hidden>
+  <div class="perde-kutu cark-kutu" role="dialog" aria-modal="true" aria-labelledby="cark-baslik">
+    <div class="perde-ust">
+      <h2 id="cark-baslik" data-t="hediyeCarki">Hediye çarkı</h2>
+      <button id="cark-kapat" class="kapat" type="button" aria-label="Kapat" data-t-aria="kapat"></button>
+    </div>
+    <div class="cark-sahne">
+      <div class="cark-ok" aria-hidden="true"></div>
+      <svg id="cark-svg" class="cark-svg" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+    </div>
+    <p class="cark-sonuc" id="cark-sonuc" aria-live="polite"></p>
+    <button id="cark-cevir" class="dugme ana" type="button" data-t="cevir">Çevir</button>
+  </div>
+</div>
+<script src="src/dil.js?v=34"></script>
+<script src="src/kartlar.js?v=34"></script>
+<script src="src/oyun.js?v=34"></script>
+<script src="src/banka.js?v=34"></script>
+<script src="src/salon.js?v=34"></script>
+<script src="src/istatistik.js?v=34"></script>
+<script src="src/portre.js?v=34"></script>
+<script src="src/ses.js?v=34"></script>
+<script src="src/arayuz.js?v=34"></script>
+</body>
+</html>
